@@ -1,9 +1,10 @@
+import os
 import requests
 from aiogram import Bot, Dispatcher, types
 from aiogram.utils import executor
 
-TELEGRAM_TOKEN = "8410412631:AAHFP5iIrauttL2rGaht4wovumqI3aAFB6Q"
-OPENAI_API_KEY = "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"
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 bot = Bot(token=TELEGRAM_TOKEN)
 dp = Dispatcher(bot)
@@ -31,9 +32,9 @@ async def start(message: types.Message):
 
 @dp.message_handler()
 async def answer_med(message: types.Message):
-    user_text = message.text
-    answer = ask_ai(user_text)
+    text = message.text
+    answer = ask_ai(text)
     await message.answer(answer)
 
 
-executor.start_polling(dp, skip_updates=True)
+executor.start_polling(dp)
